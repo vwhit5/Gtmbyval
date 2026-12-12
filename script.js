@@ -1,30 +1,46 @@
+function withStudy(project) {
+  if (project.blocks) return project;
+  return {
+    ...project,
+    blocks: [
+      { heading: 'The project', body: project.desc },
+      { heading: 'Results', body: '' }
+    ]
+  };
+}
+
 const companies = {
   bild: {
-    key: 'bild', name: 'Bild AI', color: 'var(--bild)', tags: ['GTM', 'Positioning', 'Product', 'Growth'],
-    description: 'A company building AI-powered tools for the built environment.',
+    key: 'bild', name: 'Bild.AI', color: 'var(--bild)', tags: ['Construction Tech', 'Events', 'Field Marketing', 'Partnerships'],
+    description: 'Bild.AI uses AI to read construction blueprints and turn them into material and cost estimates, so builders can bid on more projects in less time. Y Combinator (W25) and backed by Khosla Ventures.',
     projects: [
-      { title: 'Project 01', desc: 'A closer look at the go-to-market work, decisions, and experiments.', image: 'Project image placeholder' },
-      { title: 'Project 02', desc: 'The thinking behind the approach, what we tested, and what changed.', image: 'Project image placeholder' },
-      { title: 'Project 03', desc: 'Practical lessons and takeaways from the work.', image: 'Project image placeholder' }
+      withStudy({ title: 'Networking Cards', desc: "Networking cards with a vCard built in, so one tap saves my contact straight to someone's phone and the conversation keeps going after the event." }),
+      withStudy({ title: 'The Booth', desc: 'Designing the Bild.AI event booth and its layout, from how people walk up to where the real conversation happens.' }),
+      withStudy({ title: 'The Merch', desc: "Bild.AI merch made to get the brand into people's hands and in front of the right crowd." })
     ]
   },
   sense: {
-    key: 'sense', name: 'Sense AI', color: 'var(--sense)', tags: ['GTM', 'Product', 'User Research', 'AI'],
-    description: 'The trust and understanding layer for AI products, measuring whether real people actually comprehend, trust, and adopt AI.',
+    key: 'sense', name: 'Sense AI', color: 'var(--sense)', tags: ['Founder', 'User Research', 'Hackathons', 'Sponsorships'],
+    description: 'I founded Sense AI, AI native user testing for AI companies.',
     projects: [
-      { title: 'Project 01', desc: 'The story of shaping the go-to-market approach, from early learning through execution.', image: 'Project image placeholder' },
-      { title: 'Project 02', desc: 'Research, positioning, and the work of understanding who the product is for.', image: 'Project image placeholder' },
-      { title: 'Project 03', desc: 'Experiments exploring how people understand, trust, and use AI products.', image: 'Project image placeholder' }
+      withStudy({ title: 'Fortune Cookies', desc: 'Custom fortune cookies that gave people something tangible to hold, remember, and talk about.' }),
+      {
+        title: 'Talk to Users',
+        desc: 'Organizing Talk to Users: building a sponsor list around what sponsors wanted, rebuilding after a pivot, recruiting founders, and closing sponsors.',
+        blocks: [
+          { heading: 'The pivot', body: 'We started with a different event idea. When we switched, the original sponsors were no longer interested, so we had to rebuild the sponsor list from scratch.' },
+          { heading: 'Building the sponsor list', body: 'I started from what each sponsor actually wanted, like access to founders or visibility with a specific crowd, and pitched exactly that.' },
+          { heading: 'Recruiting founders', body: 'Getting the right founders in the room was what made sponsors care, so recruiting them came first.' },
+          { heading: 'Closing sponsors', body: 'We used past sponsors as proof and gave new ones something tangible to point to.' },
+          { heading: 'Outcomes', body: 'Talk to Users became one of the most sponsored SF Tech Week events, and a16z featured it in its email out of 1,600+ events.' }
+        ]
+      }
     ]
   },
   incident: {
-    key: 'incident', name: 'incident.io', color: 'var(--incident)', tags: ['GTM', 'Product Marketing', 'Launch', 'B2B'],
-    description: 'An incident management platform that helps teams resolve incidents and keep services running.',
-    projects: [
-      { title: 'Project 01', desc: 'A look at the work, decisions, and go-to-market experiments.', image: 'Project image placeholder' },
-      { title: 'Project 02', desc: 'The process behind the work, including what we tried and what we learned.', image: 'Project image placeholder' },
-      { title: 'Project 03', desc: 'Practical takeaways from bringing ideas into the market.', image: 'Project image placeholder' }
-    ]
+    key: 'incident', name: 'incident.io', color: 'var(--incident)', tags: ['B2B SaaS', 'Reliability', 'Go to Market', 'Operations'],
+    description: 'incident.io helps companies handle software outages, from on call and incident response to status pages. Backed by Index Ventures, Insight Partners, and Point Nine.',
+    comingSoon: 'Coming soon...'
   }
 };
 
@@ -34,6 +50,9 @@ const icons = {
   learning: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 9c8-4 14-2 20 3v29C18 35 11 34 4 38V9Z"/><path d="M44 9c-8-4-14-2-20 3v29c6-6 13-7 20-3V9Z"/></svg>',
   outside: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M28 7c6-4 12-4 14-3 1 2 1 8-3 14L22 35l-9-9L28 7Z"/><path d="m13 26-7 1-3 7 10-2"/><path d="m22 35-1 8-7 3 2-10"/><path d="m29 13 6 6"/><path d="M8 40c-2 2-4 3-6 3"/></svg>'
 };
+
+const arrowUpRight = '<svg class="arrow-svg" viewBox="0 0 16 16" width="0.9em" height="0.9em" aria-hidden="true" focusable="false"><path d="M4 12 12 4M12 4H6.75M12 4v5.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const arrowRight = '<svg class="arrow-svg" viewBox="0 0 16 16" width="0.9em" height="0.9em" aria-hidden="true" focusable="false"><path d="M2 8h11.25M8.75 3.75 13.25 8 8.75 12.25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 const app = document.getElementById('app');
 const navLinks = [...document.querySelectorAll('[data-nav]')];
@@ -62,7 +81,7 @@ function companyCard(key) {
   const c = companies[key];
   return `<a class="company-link" href="#company/${key}">
     <div class="company-name">${c.name}<span class="slash" style="color:${c.color}">/</span></div>
-    <div class="company-bottom"><span class="company-note">Explore projects, experiments, and lessons from the work.</span><span class="text-link">View projects <span class="arrow">↗</span></span></div>
+    <div class="company-bottom"><span class="company-note">Explore projects, experiments, and lessons from the work.</span><span class="text-link">View projects <span class="arrow">${arrowUpRight}</span></span></div>
   </a>`;
 }
 function renderHome() {
@@ -78,36 +97,61 @@ function renderCompany(c) {
       <h1 class="company-title">${c.name}<span class="slash" style="color:${c.color}">/</span></h1>
       <div class="company-intro"><p class="company-description">${c.description}</p><div class="tags">${c.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div></div>
     </section>
-    <section class="project-list" aria-label="${c.name} projects">${c.projects.map((p,i) => `<a class="project-row" href="#company/${c.key}/project/${i}">
-      <div class="project-image"><span>${p.image}<br>Square · 1:1</span></div>
+    <section class="project-list" aria-label="${c.name} projects">${c.comingSoon ? `<div class="project-soon"><h2 class="project-title">${c.comingSoon}</h2></div>` : c.projects.map((p,i) => `<a class="project-row" href="#company/${c.key}/project/${i}">
+      <div class="project-image"><span>Photos coming soon</span></div>
       <div><div class="project-number">${String(i+1).padStart(2,'0')}</div><h2 class="project-title">${p.title}</h2><p class="project-description">${p.desc}</p></div>
-      <div class="project-arrow" aria-hidden="true">→</div>
+      <div class="project-arrow" aria-hidden="true">${arrowRight}</div>
     </a>`).join('')}</section>`;
 }
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+function blockFilled(block) {
+  const text = block.body && String(block.body).trim();
+  return Boolean(text || (block.photos && block.photos.length));
+}
+function photoSlot(photos) {
+  const list = photos || [];
+  if (!list.length) return '<div class="case-placeholder"><span>Photos coming soon</span></div>';
+  const many = list.length > 1;
+  const figures = list.map(photo => {
+    const caption = photo.caption ? `<figcaption>${esc(photo.caption)}</figcaption>` : '';
+    return `<figure><img src="${esc(photo.src)}" alt="${photo.caption ? '' : 'Project photo'}">${caption}</figure>`;
+  }).join('');
+  return `<div class="case-photos${many ? ' is-many' : ''}"${many ? ' tabindex="0" aria-label="Photos"' : ''}>${figures}</div>`;
+}
 function renderProject(c, index) {
-  const p = c.projects[index];
+  const p = c.projects && c.projects[index];
   if (!p) return renderCompany(c);
-  app.innerHTML = `<a class="page-toplink" href="#company/${c.key}">← ${c.name} projects</a>
-    <section class="detail-top"><div class="project-number">${String(index+1).padStart(2,'0')} / ${c.name}</div><h1 class="detail-title">${p.title}</h1><p class="detail-lede">${p.desc}</p><div class="tags">${c.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></section>
-    <section class="detail-content"><aside class="detail-aside">PROJECT STORY<br><br>Draft case-study structure<br>Replace with project-specific details and real supporting images.</aside><div>
-      <div class="detail-section"><h2>The context</h2><p>What were we trying to accomplish? Add the background, audience, and problem that shaped this project.</p></div>
-      <div class="detail-section"><h2>The thinking</h2><p>Explain the insight, hypothesis, or strategic reasoning behind the approach.</p></div>
-      <div class="detail-section"><h2>What we tried</h2><p>Document the experiments, decisions, execution, and real project materials.</p></div>
-      <div class="detail-section"><h2>What we learned</h2><p>Capture what worked, what did not, the challenges, and practical takeaways.</p></div>
-    </div></section>`;
+  const blocks = (p.blocks || []).filter(blockFilled);
+  const facts = p.facts && p.facts.length ? `<dl class="case-facts">${p.facts.map(fact => `<div><dt>${esc(fact.label)}</dt><dd>${esc(fact.value)}</dd></div>`).join('')}</dl>` : '';
+  app.innerHTML = `<article class="case-study" style="--case-accent:${c.color}">
+    <a class="page-toplink" href="#company/${c.key}">← ${esc(c.name)} projects</a>
+    <header class="detail-top">
+      <div class="project-number">${String(index + 1).padStart(2, '0')} <span class="slash">/</span> ${esc(c.name)}</div>
+      <h1 class="detail-title">${esc(p.title)}<span class="slash">/</span></h1>
+      <p class="detail-lede">${esc(p.desc)}</p>
+      <div class="tags">${c.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+      ${facts}
+    </header>
+    ${blocks.map((block, i) => `<section class="case-block${i % 2 ? ' is-flip' : ''}">
+      <div class="case-media">${photoSlot(block.photos)}</div>
+      <div class="case-copy"><h2><span class="case-accent" aria-hidden="true"></span>${esc(block.heading)}</h2>${block.body && String(block.body).trim() ? `<p>${esc(block.body)}</p>` : ''}</div>
+    </section>`).join('')}
+  </article>`;
 }
 function renderAbout() {
   app.innerHTML = `<section class="about-intro"><h1 class="about-heading">About <span>/</span></h1><div class="about-lede">I'm interested in how people think, what makes products resonate, and how ideas make their way into the world.</div></section>
     <section class="about-rows">
       <div class="about-row"><div class="about-icon">${icons.school}</div><div class="about-label">Where I went</div><div class="about-copy"><div class="school-logos"><img class="school-logo-image usc-logo" src="assets/usc-logo.png" alt="University of Southern California logo"><span class="school-divider" aria-hidden="true"></span><img class="school-logo-image exeter-logo" src="assets/phillips-exeter-logo.jpeg" alt="Phillips Exeter Academy logo"></div></div></div>
-      <div class="about-row"><div class="about-icon">${icons.work}</div><div class="about-label">What I work on</div><div class="about-copy">Go-to-market, product, research, and building. Right now, that's across <span class="inline-brand bild">Bild AI/</span>, <span class="inline-brand sense">Sense AI/</span>, and <span class="inline-brand incident">incident.io/</span>.</div></div>
+      <div class="about-row"><div class="about-icon">${icons.work}</div><div class="about-label">What I work on</div><div class="about-copy">Go-to-market, product, research, and building. Right now, that's across <span class="inline-brand bild">Bild.AI/</span>, <span class="inline-brand sense">Sense AI/</span>, and <span class="inline-brand incident">incident.io/</span>.</div></div>
       <div class="about-row"><div class="about-icon">${icons.learning}</div><div class="about-label">What I'm learning</div><div class="about-copy">Consumer behavior, AI adoption, field research, and how to take ideas from zero to one.</div></div>
       <div class="about-row"><div class="about-icon">${icons.outside}</div><div class="about-label">Outside the work</div><div class="about-copy">Travel hacking with points, jazz bars, AMC Stubs Club, hanging out with Max (my dog), and Korean spas / wellness.</div></div>
     </section>
-    <a class="linkedin-link" href="https://www.linkedin.com/in/valeriewhitten" target="_blank" rel="noreferrer">View on LinkedIn ↗</a>`;
+    <a class="linkedin-link" href="https://www.linkedin.com/in/valeriewhitten" target="_blank" rel="noreferrer">View on LinkedIn ${arrowUpRight}</a>`;
 }
 function renderContact() {
-  app.innerHTML = `<section class="contact-panel"><h1>Contact /</h1><p>Have a project, question, or idea in mind? Find me on LinkedIn.</p><a class="text-link" href="https://www.linkedin.com/in/valeriewhitten" target="_blank" rel="noreferrer">Connect on LinkedIn <span class="arrow">↗</span></a></section>`;
+  app.innerHTML = `<section class="contact-panel"><h1>Contact /</h1><p>Have a project, question, or idea in mind? Find me on LinkedIn.</p><a class="text-link" href="https://www.linkedin.com/in/valeriewhitten" target="_blank" rel="noreferrer">Connect on LinkedIn <span class="arrow">${arrowUpRight}</span></a></section>`;
 }
 window.addEventListener('hashchange', route);
 route();
