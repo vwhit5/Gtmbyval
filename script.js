@@ -20,7 +20,7 @@ const companies = {
     ]
   },
   sense: {
-    key: 'sense', name: 'Sense AI', color: 'var(--sense)', tags: ['Founder', 'User Research', 'Hackathons', 'Sponsorships'],
+    key: 'sense', name: 'Sense AI', color: 'var(--sense)', tags: ['Founder', 'Product Management', 'User Research', 'Hackathons', 'Sponsorships'],
     description: 'I founded Sense AI, AI native user testing for AI companies.',
     projects: [
       withStudy({ title: 'Fortune Cookies', desc: 'Custom fortune cookies that gave people something tangible to hold, remember, and talk about.' }),
