@@ -1,4 +1,4 @@
-GTM/VAL website prototype
+GTM VAL website prototype
 
 Open index.html in a browser to preview. The prototype is a static front-end built with HTML, CSS, and vanilla JavaScript. It has working navigation for:
 - Home / company index
