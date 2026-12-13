@@ -1,9 +1,17 @@
+function photo(file, caption) {
+  return { src: 'assets/photos/' + file, caption };
+}
+
 function withStudy(project) {
   if (project.blocks) return project;
+  const lead = { heading: 'The project', body: project.desc };
+  if (project.photos && project.photos.length) lead.photos = project.photos;
+  const rest = { ...project };
+  delete rest.photos;
   return {
-    ...project,
+    ...rest,
     blocks: [
-      { heading: 'The project', body: project.desc },
+      lead,
       { heading: 'Results', body: '' }
     ]
   };
@@ -15,24 +23,53 @@ const companies = {
     description: 'Bild.AI uses AI to read construction blueprints and turn them into material and cost estimates, so builders can bid on more projects in less time. Y Combinator (W25) and backed by Khosla Ventures.',
     projects: [
       withStudy({ title: 'Networking Cards', desc: "Networking cards with a vCard built in, so one tap saves my contact straight to someone's phone and the conversation keeps going after the event." }),
-      withStudy({ title: 'The Booth', desc: 'Designing the Bild.AI event booth and its layout, from how people walk up to where the real conversation happens.' }),
-      withStudy({ title: 'The Merch', desc: "Bild.AI merch made to get the brand into people's hands and in front of the right crowd." })
+      withStudy({
+        title: 'The Booth',
+        desc: 'Designing the Bild.AI event booth and its layout, from how people walk up to where the real conversation happens.',
+        photos: [
+          photo('bild-booth.jpg', 'Bild.AI booth'),
+          photo('bild-banner.jpg', 'Bild.AI pull up banner'),
+          photo('bild-keynote-sponsor-wall.jpg', 'Keynote sponsor wall')
+        ]
+      }),
+      withStudy({
+        title: 'The Merch',
+        desc: "Bild.AI merch made to get the brand into people's hands and in front of the right crowd.",
+        photos: [photo('bild-swag-shelf.jpg', 'Bild.AI swag shelf')]
+      })
     ]
   },
   sense: {
     key: 'sense', name: 'Sense AI', color: 'var(--sense)', tags: ['Founder', 'Product Management', 'User Research', 'Hackathons', 'Sponsorships'],
     description: 'I founded Sense AI, AI native user testing for AI companies.',
     projects: [
-      withStudy({ title: 'Fortune Cookies', desc: 'Custom fortune cookies that gave people something tangible to hold, remember, and talk about.' }),
+      withStudy({
+        title: 'Fortune Cookies',
+        desc: 'Custom fortune cookies that gave people something tangible to hold, remember, and talk about.',
+        photos: [
+          photo('sense-fortune-cookies.jpg', 'Sense AI fortune cookies'),
+          photo('sense-launch-tee.jpg', 'Sense AI launch tee'),
+          photo('sense-cupcakes-toy-labs.jpg', 'Sense AI cupcakes at the Toy Labs booth')
+        ]
+      }),
       {
         title: 'Talk to Users',
         desc: 'Organizing Talk to Users: building a sponsor list around what sponsors wanted, rebuilding after a pivot, recruiting founders, and closing sponsors.',
         blocks: [
-          { heading: 'The pivot', body: 'We started with a different event idea. When we switched, the original sponsors were no longer interested, so we had to rebuild the sponsor list from scratch.' },
+          { heading: 'The pivot', body: 'We started with a different event idea. When we switched, the original sponsors were no longer interested, so we had to rebuild the sponsor list from scratch.', photos: [photo('talk-to-users-event.jpg', 'Founders at Talk to Users with the sponsor wall')] },
           { heading: 'Building the sponsor list', body: 'I started from what each sponsor actually wanted, like access to founders or visibility with a specific crowd, and pitched exactly that.' },
           { heading: 'Recruiting founders', body: 'Getting the right founders in the room was what made sponsors care, so recruiting them came first.' },
           { heading: 'Closing sponsors', body: 'We used past sponsors as proof and gave new ones something tangible to point to.' },
-          { heading: 'Outcomes', body: 'Talk to Users became one of the most sponsored SF Tech Week events, and a16z featured it in its email out of 1,600+ events.' }
+          { heading: 'Outcomes', body: 'Talk to Users became one of the most sponsored SF Tech Week events, and a16z featured it in its email out of 1,600+ events.', photos: [photo('talk-to-users-prizes.jpg', 'The prize table')] }
+        ]
+      },
+      {
+        title: 'Media',
+        desc: 'Getting Sense AI in front of people through student media, campus screens and video.',
+        blocks: [
+          { heading: 'Annenberg Media', body: 'Annenberg Media invited me and my co founder, Manu Berrio, to an interview about Sense AI on their Beyond the Classroom set.', photos: [photo('sense-annenberg-beyond-the-classroom.jpg', 'On the Beyond the Classroom set')] },
+          { heading: 'On campus screens', body: 'Our Sense AI video played on the big screen at USC Viterbi.', photos: [photo('sense-viterbi-screen.jpg', 'Sense AI on the USC Viterbi screen')] },
+          { heading: 'Behind the camera', body: 'Telling the Sense AI story on camera and in the pitch room.', photos: [photo('val-camera-rig-portrait.jpg', 'Behind the camera rig'), photo('sense-pitch-room-keyboard.jpg', 'Pitching Sense AI')] }
         ]
       }
     ]
@@ -87,7 +124,7 @@ function companyCard(key) {
 function renderHome() {
   app.innerHTML = `<section class="hero">
     <div class="hero-brand logo-mark" aria-label="GTM VAL"><span class="logo-gtm">GTM</span><span class="logo-slash">/</span><span class="logo-val">VAL</span><span class="logo-cursor" aria-hidden="true"></span></div>
-    <div class="hero-copy"><p class="tagline"><strong>Go to Market by Val.</strong><br>A collection of projects, experiments, and things I've learned along the way.</p><p class="subline">Across product, go-to-market, research, and building.</p></div>
+    <div class="hero-copy"><p class="tagline"><strong>Go to Market by Val.</strong><br>A collection of projects, experiments, and things I've learned along the way.</p></div>
   </section>
   <section class="company-grid" aria-label="Companies">${companyCard('bild')}${companyCard('sense')}${companyCard('incident')}</section>`;
 }
@@ -98,7 +135,7 @@ function renderCompany(c) {
       <div class="company-intro"><p class="company-description">${c.description}</p><div class="tags">${c.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div></div>
     </section>
     <section class="project-list" aria-label="${c.name} projects">${c.comingSoon ? `<div class="project-soon"><h2 class="project-title">${c.comingSoon}</h2></div>` : c.projects.map((p,i) => `<a class="project-row" href="#company/${c.key}/project/${i}">
-      <div class="project-image"><span>Photos coming soon</span></div>
+      ${projectFrame(p)}
       <div><div class="project-number">${String(i+1).padStart(2,'0')}</div><h2 class="project-title">${p.title}</h2><p class="project-description">${p.desc}</p></div>
       <div class="project-arrow" aria-hidden="true">${arrowRight}</div>
     </a>`).join('')}</section>`;
@@ -110,13 +147,25 @@ function blockFilled(block) {
   const text = block.body && String(block.body).trim();
   return Boolean(text || (block.photos && block.photos.length));
 }
+function coverPhoto(project) {
+  for (const block of project.blocks || []) {
+    if (block.photos && block.photos.length) return block.photos[0];
+  }
+  return null;
+}
+function projectFrame(project) {
+  const shot = coverPhoto(project);
+  if (!shot) return '<div class="project-image"><span>Photos coming soon</span></div>';
+  return `<div class="project-image has-photo"><img src="${esc(shot.src)}" alt="${esc(shot.caption || '')}" loading="lazy"></div>`;
+}
 function photoSlot(photos) {
   const list = photos || [];
   if (!list.length) return '<div class="case-placeholder"><span>Photos coming soon</span></div>';
   const many = list.length > 1;
-  const figures = list.map(photo => {
-    const caption = photo.caption ? `<figcaption>${esc(photo.caption)}</figcaption>` : '';
-    return `<figure><img src="${esc(photo.src)}" alt="${photo.caption ? '' : 'Project photo'}">${caption}</figure>`;
+  const figures = list.map(item => {
+    const caption = item.caption ? `<figcaption>${esc(item.caption)}</figcaption>` : '';
+    const alt = item.caption ? '' : 'Project photo';
+    return `<figure><img src="${esc(item.src)}" alt="${esc(alt)}" loading="lazy">${caption}</figure>`;
   }).join('');
   return `<div class="case-photos${many ? ' is-many' : ''}"${many ? ' tabindex="0" aria-label="Photos"' : ''}>${figures}</div>`;
 }
