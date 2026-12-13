@@ -145,11 +145,20 @@ function esc(value) {
 }
 function blockFilled(block) {
   const text = block.body && String(block.body).trim();
-  return Boolean(text || (block.photos && block.photos.length));
+  return Boolean(text || hasMedia(block));
+}
+function isVideo(item) {
+  return Boolean(item && (item.video || item.webm));
+}
+function hasMedia(block) {
+  return (block.photos || []).some(item => item && (item.src || isVideo(item)));
 }
 function coverPhoto(project) {
   for (const block of project.blocks || []) {
-    if (block.photos && block.photos.length) return block.photos[0];
+    for (const item of block.photos || []) {
+      if (item.src) return item;
+      if (item.poster) return { src: item.poster, caption: item.caption || '' };
+    }
   }
   return null;
 }
@@ -158,16 +167,25 @@ function projectFrame(project) {
   if (!shot) return '<div class="project-image"><span>Photos coming soon</span></div>';
   return `<div class="project-image has-photo"><img src="${esc(shot.src)}" alt="${esc(shot.caption || '')}" loading="lazy"></div>`;
 }
+function mediaFigure(item) {
+  const caption = item.caption ? `<figcaption>${esc(item.caption)}</figcaption>` : '';
+  if (isVideo(item)) {
+    const sources = [
+      item.webm ? `<source src="${esc(item.webm)}" type="video/webm">` : '',
+      item.video ? `<source src="${esc(item.video)}" type="video/mp4">` : ''
+    ].join('');
+    const poster = item.poster ? ` poster="${esc(item.poster)}"` : '';
+    return `<figure class="case-video"><video autoplay muted loop playsinline preload="metadata"${poster}>${sources}</video>${caption}</figure>`;
+  }
+  const alt = item.caption ? '' : 'Project photo';
+  return `<figure><img src="${esc(item.src)}" alt="${esc(alt)}" loading="lazy">${caption}</figure>`;
+}
 function photoSlot(photos) {
   const list = photos || [];
-  if (!list.length) return '<div class="case-placeholder"><span>Photos coming soon</span></div>';
-  const many = list.length > 1;
-  const figures = list.map(item => {
-    const caption = item.caption ? `<figcaption>${esc(item.caption)}</figcaption>` : '';
-    const alt = item.caption ? '' : 'Project photo';
-    return `<figure><img src="${esc(item.src)}" alt="${esc(alt)}" loading="lazy">${caption}</figure>`;
-  }).join('');
-  return `<div class="case-photos${many ? ' is-many' : ''}"${many ? ' tabindex="0" aria-label="Photos"' : ''}>${figures}</div>`;
+  if (!list.length) return '<p class="case-placeholder">Photos coming soon</p>';
+  const photoCount = list.filter(item => !isVideo(item)).length;
+  const layout = photoCount >= 4 ? ' is-mosaic' : photoCount === 3 ? ' is-trio' : photoCount === 2 ? ' is-pair' : '';
+  return `<div class="case-photos${layout}">${list.map(mediaFigure).join('')}</div>`;
 }
 function renderProject(c, index) {
   const p = c.projects && c.projects[index];
@@ -183,9 +201,9 @@ function renderProject(c, index) {
       <div class="tags">${c.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       ${facts}
     </header>
-    ${blocks.map((block, i) => `<section class="case-block${i % 2 ? ' is-flip' : ''}">
-      <div class="case-media">${photoSlot(block.photos)}</div>
+    ${blocks.map(block => `<section class="case-block">
       <div class="case-copy"><h2><span class="case-accent" aria-hidden="true"></span>${esc(block.heading)}</h2>${block.body && String(block.body).trim() ? `<p>${esc(block.body)}</p>` : ''}</div>
+      <div class="case-media">${photoSlot(block.photos)}</div>
     </section>`).join('')}
   </article>`;
 }
