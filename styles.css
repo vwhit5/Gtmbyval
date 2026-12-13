@@ -94,6 +94,7 @@ a { color: inherit; }
 .case-accent { display:inline-block; width:.48em; height:.48em; margin-right:12px; background:var(--case-accent); vertical-align:.08em; }
 .case-copy p { font-size:20px; line-height:1.6; margin:0; color:#333; max-width:68ch; }
 .case-media { margin-top:26px; }
+.case-intro { margin-top:28px; }
 .case-placeholder { margin:8px 0 0; color:var(--muted); font-size:15px; line-height:1.5; }
 .case-photos { display:grid; gap:22px 18px; }
 .case-photos.is-pair { grid-template-columns:1fr 1fr; }

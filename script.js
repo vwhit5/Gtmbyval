@@ -55,12 +55,13 @@ const companies = {
       {
         title: 'Talk to Users',
         desc: 'Organizing Talk to Users: building a sponsor list around what sponsors wanted, rebuilding after a pivot, recruiting founders, and closing sponsors.',
+        intro: { video: 'assets/photos/talk-to-users-val-talking.mp4', webm: 'assets/photos/talk-to-users-val-talking.webm', poster: 'assets/photos/talk-to-users-val-talking-poster.jpg', caption: 'Hosting Talk to Users' },
         blocks: [
           { heading: 'The pivot', body: 'We started with a different event idea. When we switched, the original sponsors were no longer interested, so we had to rebuild the sponsor list from scratch.', photos: [photo('talk-to-users-event.jpg', 'Founders at Talk to Users with the sponsor wall')] },
           { heading: 'Building the sponsor list', body: 'I started from what each sponsor actually wanted, like access to founders or visibility with a specific crowd, and pitched exactly that.' },
-          { heading: 'Recruiting founders', body: 'Getting the right founders in the room was what made sponsors care, so recruiting them came first.' },
-          { heading: 'Closing sponsors', body: 'We used past sponsors as proof and gave new ones something tangible to point to.' },
-          { heading: 'Outcomes', body: 'Talk to Users became one of the most sponsored SF Tech Week events, and a16z featured it in its email out of 1,600+ events.', photos: [photo('talk-to-users-prizes.jpg', 'The prize table')] }
+          { heading: 'Recruiting founders', body: 'Getting the right founders in the room was what made sponsors care, so recruiting them came first.', photos: [photo('talk-to-users-founders-discussion-table.jpg', 'Founders working through the day')] },
+          { heading: 'Closing sponsors', body: 'We used past sponsors as proof and gave new ones something tangible to point to.', photos: [photo('talk-to-users-host-on-stage-prize-wheel.jpg', 'On stage at the prize wheel'), photo('talk-to-users-host-stage-base44-banner.jpg', 'Hosting next to the Base44 banner')] },
+          { heading: 'Outcomes', body: 'Talk to Users became one of the most sponsored SF Tech Week events, and a16z featured it in its email out of 1,600+ events.', photos: [photo('talk-to-users-group-shot-attendees.jpg', 'The Talk to Users crowd'), photo('talk-to-users-prizes.jpg', 'The prize table')] }
         ]
       },
       {
@@ -201,6 +202,7 @@ function renderProject(c, index) {
       <div class="tags">${c.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       ${facts}
     </header>
+    ${p.intro ? `<div class="case-photos case-intro">${mediaFigure(p.intro)}</div>` : ''}
     ${blocks.map(block => `<section class="case-block">
       <div class="case-copy"><h2><span class="case-accent" aria-hidden="true"></span>${esc(block.heading)}</h2>${block.body && String(block.body).trim() ? `<p>${esc(block.body)}</p>` : ''}</div>
       <div class="case-media">${photoSlot(block.photos)}</div>
