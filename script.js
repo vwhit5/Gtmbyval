@@ -86,7 +86,7 @@ function companyCard(key) {
 }
 function renderHome() {
   app.innerHTML = `<section class="hero">
-    <div class="hero-brand">GTM/VAL<span class="slash">/</span></div>
+    <div class="hero-brand logo-mark" aria-label="GTM VAL"><span class="logo-gtm">GTM</span><span class="logo-slash">/</span><span class="logo-val">VAL</span><span class="logo-cursor" aria-hidden="true"></span></div>
     <div class="hero-copy"><p class="tagline"><strong>Go to Market by Val.</strong><br>A collection of projects, experiments, and things I've learned along the way.</p><p class="subline">Across product, go-to-market, research, and building.</p></div>
   </section>
   <section class="company-grid" aria-label="Companies">${companyCard('bild')}${companyCard('sense')}${companyCard('incident')}</section>`;

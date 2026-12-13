@@ -13,23 +13,24 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", Arial, sans-serif; font-size: 16px; -webkit-font-smoothing: antialiased; padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
 a { color: inherit; }
 .site-header { width: var(--page); margin: 0 auto; height: 82px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--ink); }
-.wordmark { font-size: 25px; line-height:1; font-weight:800; letter-spacing:-1.4px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; }
-.wordmark-square { width:17px; height:17px; background:var(--ink); display:inline-block; }
+.logo-mark { font-family:"Space Mono", ui-monospace, monospace; font-weight:700; color:#000; letter-spacing:0; line-height:1; text-transform:uppercase; display:inline-flex; align-items:flex-end; white-space:nowrap; text-decoration:none; }
+.logo-slash { color:#F25533; }
+.logo-cursor { width:0.55em; height:0.78em; margin-left:0.12em; background:#000; flex:none; transform:translateY(-0.08em); }
+.wordmark { font-size:22px; }
 .site-header nav { display:flex; gap:52px; align-items:center; }
 .site-header nav a { text-decoration:none; font-size:17px; font-weight:650; padding:8px 0 6px; border-bottom:2px solid transparent; }
 .site-header nav a.active, .site-header nav a:hover { border-color:var(--ink); }
 #app { width:var(--page); margin:0 auto; min-height:70vh; }
 .hero { display:grid; grid-template-columns: 1.02fr .98fr; align-items:center; gap:56px; padding:100px 0 86px; }
-.hero-brand { font-size:clamp(76px, 10vw, 142px); font-weight:800; letter-spacing:-.095em; line-height:.9; white-space:nowrap; }
-.hero-brand .slash { letter-spacing:-.08em; }
+.hero-brand { font-size:clamp(58px, 8.6vw, 124px); }
 .hero-copy { border-left:1px solid var(--rule); padding:8px 0 8px 42px; max-width:590px; }
 .tagline { font-size:25px; line-height:1.35; font-weight:500; margin:0 0 18px; }
 .tagline strong { font-weight:800; }
 .subline { color:var(--muted); font-size:15px; margin:0; }
 .company-grid { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
-.company-link { min-height:260px; padding:34px 32px 30px 0; text-decoration:none; display:flex; flex-direction:column; justify-content:space-between; position:relative; }
+.company-link { min-height:260px; padding:34px 32px 30px 0; text-decoration:none; display:flex; flex-direction:column; justify-content:space-between; position:relative; container-type:inline-size; min-width:0; }
 .company-link + .company-link { border-left:1px solid var(--rule); padding-left:32px; }
-.company-name { font-size:clamp(28px,3.2vw,43px); font-weight:750; letter-spacing:-2px; }
+.company-name { font-size:min(86px, 20cqi); font-weight:750; letter-spacing:-0.04em; line-height:0.95; }
 .company-name .slash { font-size:1.12em; margin-left:3px; }
 .company-bottom { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; }
 .company-note { color:var(--muted); font-size:15px; max-width:260px; line-height:1.5; }
@@ -116,14 +117,14 @@ a { color: inherit; }
   .site-header { height:auto; min-height:72px; }
   .site-header nav { gap:28px; }
   .site-header nav a { font-size:16px; line-height:1; min-height:44px; min-width:44px; display:inline-flex; align-items:center; justify-content:center; padding:10px 4px 8px; }
-  .wordmark { font-size:22px; min-height:44px; }
-  .wordmark-square { width:14px; height:14px; }
+  .wordmark { font-size:20px; min-height:44px; }
   .hero { grid-template-columns:1fr; gap:28px; padding:56px 0 48px; }
-  .hero-brand { font-size:clamp(64px, 17vw, 120px); max-width:100%; }
+  .hero-brand { font-size:clamp(46px, 13.5vw, 108px); max-width:100%; }
   .hero-copy { padding-left:24px; }
   .tagline { font-size:21px; }
   .subline { font-size:16px; line-height:1.5; }
   .company-grid { grid-template-columns:1fr; }
+  .company-name { font-size:clamp(46px, 14vw, 56px); }
   .company-link { min-height:0; padding:28px 0; }
   .company-link + .company-link { border-left:0; border-top:1px solid var(--rule); padding-left:0; }
   .company-note { font-size:16px; line-height:1.5; max-width:36em; }
@@ -172,7 +173,7 @@ a { color: inherit; }
 }
 @media (max-width:640px) {
   .site-header { flex-wrap:wrap; align-items:center; padding-top:10px; row-gap:0; }
-  .wordmark { font-size:22px; min-height:44px; }
+  .wordmark { font-size:20px; min-height:44px; }
   .site-header nav { flex:1 0 100%; justify-content:flex-end; gap:2px; }
   .site-header nav a { padding:12px 8px 8px; }
   .hero { padding:40px 0 36px; }
